@@ -28,11 +28,28 @@ def three_most_common(numbers):
     )
     return ranked[:3]
 
+def three_least_common(numbers):
+    frequencies = {}
+    for number in numbers:
+        frequencies[number] = frequencies.get(number, 0) + 1
+
+    ranked = sorted(
+        frequencies.items(),
+        key=lambda pair: pair[1],
+    )
+    return ranked[:3]
+
+
 
 my_numbers = load_numbers("/Users/atreyasridharan/miniforge3/bin/advent_of_code/day1/aoc_input_day1.txt")
 three_common_numbers = three_most_common(my_numbers)
-multiplication_result = three_common_numbers[0][0] * three_common_numbers[1][0] * three_common_numbers[2][0]
+three_least_common_numbers = three_least_common(my_numbers)
+multiplication_result_max = three_common_numbers[0][0] * three_common_numbers[1][0] * three_common_numbers[2][0]
+multiplication_result_min = three_least_common_numbers[0][0] * three_least_common_numbers[1][0] * three_least_common_numbers[2][0]
+
 print(three_common_numbers)
-print(multiplication_result) #Answer in int form not float lol
+print(multiplication_result_max) #Answer in int form not float lol
+print(three_least_common_numbers)
+print(multiplication_result_min) #Answer in int form not float lol
 
 
